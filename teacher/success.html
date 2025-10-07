@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Thông báo thành công</title>
+    <style>
+      body {
+        background-color: #fffbe6;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      .shape {
+        position: absolute;
+        border-radius: 20%;
+        opacity: 0.6;
+      }
+
+      .shape1 {
+        width: 500px;
+        height: 500px;
+        background-color: #ffd93b;
+        top: -100px;
+        left: -100px;
+        transform: rotate(20deg);
+      }
+
+      .shape2 {
+        width: 400px;
+        height: 400px;
+        background-color: #f4b840;
+        bottom: -50px;
+        right: -50px;
+        transform: rotate(-20deg);
+      }
+
+      .message-box {
+        background-color: white;
+        padding: 40px 60px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        text-align: center;
+      }
+
+      .message-box h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+      }
+
+      .message-box p {
+        font-size: 20px;
+        margin-bottom: 30px;
+      }
+
+      button {
+        background-color: #f7a777;
+        border: none;
+        border-radius: 6px;
+        padding: 12px 30px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background-color: #ffb66a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+
+    <div class="message-box">
+      <h1>Local host say:</h1>
+      <p>Thay đổi thông tin thành công!</p>
+      <button onclick="window.location.href='index.html'">
+        Trở về Trang Chủ
+      </button>
+    </div>
+  </body>
+</html>

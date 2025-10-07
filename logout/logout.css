@@ -1,0 +1,88 @@
+/* Tổng thể */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff8e7;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Hình nền */
+.background-shape {
+  position: absolute;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+.shape1 {
+  width: 500px;
+  height: 400px;
+  background-color: #FFD447;
+  clip-path: polygon(20% 0%, 80% 0%, 100% 50%, 60% 100%, 0% 100%, 0% 40%);
+  top: -50px;
+  left: -100px;
+}
+
+.shape2 {
+  width: 500px;
+  height: 400px;
+  background-color: #F4B73F;
+  clip-path: polygon(30% 0%, 100% 20%, 100% 100%, 50% 90%, 0% 60%, 10% 10%);
+  bottom: -80px;
+  right: -100px;
+}
+
+/* Hộp đăng xuất */
+.logout-box {
+  position: relative;
+  z-index: 1;
+  background-color: #ffffff;
+  padding: 40px 60px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logout-box h2 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.logout-box p {
+  font-size: 22px;
+  color: #222;
+  margin-bottom: 30px;
+}
+
+/* Nút bấm */
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.btn {
+  border: none;
+  background-color: #f4f4f4;
+  color: #111;
+  padding: 10px 30px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn.confirm:hover {
+  background-color: #f28c64;
+  color: white;
+}
+
+.btn.cancel:hover {
+  background-color: #ccc;
+}

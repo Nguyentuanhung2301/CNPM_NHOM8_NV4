@@ -1,0 +1,215 @@
+:root {
+    --color-primary: #ffc107; /* Vàng chủ đạo */
+    --color-secondary: #ff9800; /* Cam/Vàng đậm (dùng cho số đt) */
+    --color-background: #fcf6e7; /* Màu nền trắng ngà */
+    --color-button: #e0e0e0; /* Màu xám nhạt cho nút */
+    --color-text-dark: #333;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    height: 650px;
+    background-color: var(--color-background);
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Các Hình Dạng Nền Vàng (Giữ nguyên) --- */
+.background-shape {
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 900px;
+    height: 700px;
+    background-color: var(--color-primary);
+    border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+    transform: rotate(15deg);
+    z-index: 1;
+}
+
+.background-shape-2 {
+    position: absolute;
+    bottom: -150px;
+    right: -100px;
+    width: 700px;
+    height: 700px;
+    background-color: #fdd835;
+    border-radius: 40% 60% 60% 40% / 70% 30% 70% 30%;
+    transform: rotate(-10deg);
+    z-index: 2;
+}
+
+/* --- Cấu Trúc Nội Dung Chính --- */
+.left-content, .right-content {
+    position: relative;
+    z-index: 5;
+    height: 100%;
+    /* Loại bỏ padding và định nghĩa lại cách căn chỉnh cho nút */
+    padding: 0; 
+}
+
+.left-content {
+    flex: 0 0 35%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Quan trọng: Đẩy logo lên, nút xuống */
+    align-items: flex-start;
+}
+
+.right-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* --- Logo và Thông Báo (Giữ nguyên) --- */
+.logo-section {
+    width: 100%;
+    padding: 80px 0 0 50px; /* Đặt lại vị trí Logo */
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Hộp Tin Nhắn */
+.message-box-container {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 50px;
+    padding-right: 50px;
+}
+
+.message-box {
+    background-color: #ff8a65;
+    border: 3px solid var(--color-secondary);
+    color: var(--color-text-dark);
+    padding: 15px 35px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    font-size: 1.4em;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.lightbulb {
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    margin-right: 15px;
+    position: relative;
+    border: 3px solid #fdd835;
+    flex-shrink: 0;
+}
+
+/* --- Thông tin liên hệ (Giữ nguyên) --- */
+.contact-info-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    padding-right: 120px;
+    text-align: right;
+}
+
+.email {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.contact-us {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.phone {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--color-secondary);
+}
+
+/* --- Căn Chỉnh Nút Mới --- */
+.button {
+    background-color: var(--color-button);
+    color: var(--color-text-dark);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+    min-width: 180px;
+    text-align: center;
+    /* Thiết lập định vị tuyệt đối cho cả hai nút để chúng không bị trôi */
+    position: absolute; 
+    bottom: 30px;
+    z-index: 10;
+}
+
+.button:hover {
+    background-color: #cccccc;
+}
+
+/* Định vị nút ở góc dưới cùng bên trái */
+.left-button {
+    left: 30px; /* Căn lề trái của container */
+    /* Nút này nằm trong left-content, nhưng do nó là position: absolute, 
+       chúng ta cần đảm bảo nó căn lề với container chính. 
+       Tuy nhiên, để đơn giản và hiệu quả nhất, ta định vị nó so với container chính
+       mà không cần nó nằm trong left-content nữa. */
+}
+
+/* Định vị nút ở góc dưới cùng bên phải */
+.right-button {
+    right: 30px; /* Căn lề phải của container */
+}
+
+/* Điều chỉnh lại vị trí nút trong HTML để cả hai nút đều nằm ngang cấp với container chính */
+
+/* PHIÊN BẢN HTML ĐƯỢC ĐỀ XUẤT CÙNG VỚI CSS NÀY: */
+/* Cần đặt cả 2 nút ra ngoài 2 cột để định vị tuyệt đối so với .container */
+
+/* Cập nhật HTML đề xuất (chỉ cần tham khảo, sử dụng CSS ở trên): */
+
+/* <div class="container">
+    <div class="background-shape"></div>
+    <div class="background-shape-2"></div>
+    
+    <div class="left-content">
+        <div class="logo-section">
+            <img src="logo.png" alt="Logo" class="logo">
+        </div>
+    </div>
+
+    <div class="right-content">
+        <div class="message-box-container">...</div>
+        <div class="contact-info-container">...</div>
+    </div>
+    
+    <button class="button left-button">Trở Về Trang Chủ</button>
+    <button class="button right-button">Đăng Nhập</button>
+</div>
+*/
